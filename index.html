@@ -258,7 +258,7 @@ const row=s=>{
   return `<li class="s${v?' on':''}" id="r${id}" data-id="${id}">
 <label class="ck" for="c${id}"><input type="checkbox" id="c${id}" data-id="${id}"${v?' checked':''} aria-label="${esc(ja||s[1])} に行った"></label>
 <div class="nm">${ja?esc(ja)+'<small>'+esc(s[1])+'</small>':esc(s[1])}</div>
-<div class="mt"><span class="t ${s[3]}">${CAT[s[3]]}</span>${s[6]?'<span class="t d">危機遺産</span>':''}<span>${esc(s[2].map(cn).join('・'))}</span><span>${s[4]}年登録</span><a href="https://www.google.com/maps/place/${s[7]},${s[8]}/@${s[7]},${s[8]},1500m/data=!3m1!1e3" target="_blank" rel="noopener">Google マップ ↗</a><a href="${wiki(s)}" target="_blank" rel="noopener">Wikipedia ↗</a><a href="https://whc.unesco.org/en/list/${id}" target="_blank" rel="noopener">UNESCO ↗</a></div>
+<div class="mt"><span class="t ${s[3]}">${CAT[s[3]]}</span>${s[6]?'<span class="t d">危機遺産</span>':''}<span>${esc(s[2].map(cn).join('・'))}</span><span>${s[4]}年登録</span><a href="https://www.google.com/maps/@?api=1&amp;map_action=map&amp;center=${s[7]},${s[8]}&amp;zoom=16&amp;basemap=satellite" target="_blank" rel="noopener">Google マップ ↗</a><a href="${wiki(s)}" target="_blank" rel="noopener">Wikipedia ↗</a><a href="https://whc.unesco.org/en/list/${id}" target="_blank" rel="noopener">UNESCO ↗</a></div>
 ${v?dateHtml(id,v):''}</li>`;
 };
 const dateHtml=(id,v)=>`<div class="dt"><label for="d${id}">訪問日</label><input type="date" id="d${id}" data-id="${id}" max="${today()}" value="${esc(v.d||'')}">${v.d?`<button data-clr="${id}">消す</button>`:'<span>（任意）</span>'}</div>`;
@@ -322,7 +322,7 @@ const pool=()=>{const ok=S.filter(s=>D[s[0]]);const nv=ok.filter(s=>!V[s[0]]);re
 function showRec(){
   const p=pool();if(!p.length)return;let s;do{s=p[Math.floor(Math.random()*p.length)]}while(p.length>1&&s===cur);cur=s;
   $('rName').textContent=s[9];$('rEn').textContent=s[1];
-  $('rMeta').innerHTML=`<span class="t ${s[3]}">${CAT[s[3]]}</span>${s[6]?'<span class="t d">危機遺産</span>':''}<span>${esc(s[2].map(cn).join('・'))}</span><span>${s[4]}年登録</span><a href="https://www.google.com/maps/place/${s[7]},${s[8]}/@${s[7]},${s[8]},1500m/data=!3m1!1e3" target="_blank" rel="noopener">Google マップ ↗</a><a href="${wiki(s)}" target="_blank" rel="noopener">Wikipedia ↗</a>`;
+  $('rMeta').innerHTML=`<span class="t ${s[3]}">${CAT[s[3]]}</span>${s[6]?'<span class="t d">危機遺産</span>':''}<span>${esc(s[2].map(cn).join('・'))}</span><span>${s[4]}年登録</span><a href="https://www.google.com/maps/@?api=1&amp;map_action=map&amp;center=${s[7]},${s[8]}&amp;zoom=16&amp;basemap=satellite" target="_blank" rel="noopener">Google マップ ↗</a><a href="${wiki(s)}" target="_blank" rel="noopener">Wikipedia ↗</a>`;
   $('rDesc').innerHTML=D[s[0]].map(t=>'<li>'+esc(t)+'</li>').join('');
   $('rDone').textContent=V[s[0]]?'行ったことある（済）':'行ったことある';
   $('rec').classList.add('on');$('rNext').focus();
