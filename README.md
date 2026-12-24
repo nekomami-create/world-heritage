@@ -18,3 +18,12 @@
 - 地図の海岸線: Natural Earth（`world-atlas` の land-110m）
 - Wikipedia の記事名: Wikidata（ユネスコ遺産番号 P757 と日本語版の記事の対応）
 - 日本語名と3行の紹介文: Claude による訳と作文です。正式な表記や事実と異なる場合があります
+
+## ライセンス
+
+MIT License（[LICENSE](LICENSE)）。自由に使ってかまいません。
+
+ただし、次のデータは MIT の対象外で、それぞれの配布元の条件に従います。
+
+- 遺産の一覧と座標: `@worldwideview/wwv-plugin-unesco-sites`（ISC）、元は UNESCO 世界遺産リスト
+- 地図の海岸線: `world-atlas`（ISC）、元は Natural Earth
